@@ -1,0 +1,14 @@
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="d-flex justify-content-center align-items-center" style="min-height: 50vh;">
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a asp-controller="Package" asp-action="Index" class="btn btn-primary btn-lg" style="padding: 15px 40px; font-size: 1.5rem;">Go to Monitoring List</a>
+    }
+    else
+    {
+        <a asp-controller="Account" asp-action="Login" class="btn btn-primary btn-lg" style="padding: 15px 40px; font-size: 1.5rem;">Login to Monitor</a>
+    }
+</div>

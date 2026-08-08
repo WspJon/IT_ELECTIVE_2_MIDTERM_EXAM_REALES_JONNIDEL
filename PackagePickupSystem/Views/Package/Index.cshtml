@@ -1,0 +1,73 @@
+@model IEnumerable<PackagePickupSystem.Models.Package>
+
+@{
+    ViewData["Title"] = "Monitoring List";
+}
+
+<div class="d-flex justify-content-between align-items-center mt-4 mb-4">
+    <h2>Package Monitoring List</h2>
+    <a asp-action="Create" class="btn btn-primary">Register Package</a>
+</div>
+
+<form asp-action="Index" method="get" class="mb-4">
+    <div class="input-group">
+        <input type="text" name="searchString" value="@ViewData["CurrentFilter"]" class="form-control" placeholder="Search by Tracking Number, Recipient, or Courier..." />
+        <button type="submit" class="btn btn-outline-secondary">Search</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Clear</a>
+    </div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Tracking Number</th>
+                <th>Recipient</th>
+                <th>Courier</th>
+                <th>Package Type</th>
+                <th>Arrival Time</th>
+                <th>Claimed Time</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model) {
+                <tr>
+                    <td>@item.TrackingNumber</td>
+                    <td>@item.RecipientName</td>
+                    <td>@item.CourierCompany</td>
+                    <td>@item.PackageType</td>
+                    <td>@item.ArrivalDateTime.ToString("g")</td>
+                    <td>@(item.ClaimedDateTime?.ToString("g") ?? "-")</td>
+                    <td>
+                        @if (item.Status == "Claimed")
+                        {
+                            <span class="badge bg-success">Claimed</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">Waiting for Pickup</span>
+                        }
+                    </td>
+                    <td>
+                        <div class="btn-group btn-group-sm" role="group">
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info">Details</a>
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-secondary">Edit</a>
+                            @if (item.Status != "Claimed")
+                            {
+                                <a asp-action="Claim" asp-route-id="@item.Id" class="btn btn-success">Claim</a>
+                            }
+                        </div>
+                    </td>
+                </tr>
+            }
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="8" class="text-center">No packages found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
